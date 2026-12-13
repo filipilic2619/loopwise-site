@@ -228,11 +228,11 @@ page("index.html", "Loopwise Labs | Apps for Jira and Confluence Cloud",
 </section>
 """)
 
-page("cascading-select/index.html", "Jira Cascading Select with More Than 2 Levels (up to 6) | Loopwise Labs",
-     "Jira's cascading select field stops at two levels. Cascading Select for Jira adds a multi-level cascading select custom field with up to six dependent levels.", f"""
+page("cascading-select/index.html", "Jira Select List (Cascading) with More Than 2 Levels, up to 6 | Loopwise Labs",
+     "Jira's Select List (cascading) custom field stops at two levels. Cascading Select for Jira adds a multi-level cascading select list with up to six dependent levels.", f"""
 <div class="pill">Jira Cloud app</div>
 <h1>Multi-level cascading select for Jira, up to six levels</h1>
-<p class="lead">Jira's built-in cascading select stops at two levels. <strong>Cascading Select for Jira</strong> adds a field that goes up to six, such as Region › Country › City.</p>
+<p class="lead">Jira's built-in <em>Select List (cascading)</em> custom field stops at two levels. <strong>Cascading Select for Jira</strong> adds a cascading select list that goes up to six, such as Region › Country › City.</p>
 <ul class="features">
   <li><strong>Up to six dependent levels:</strong> each dropdown shows only the options under the one chosen above it, such as Region › Country › City or Product › Component › Area.</li>
   <li><strong>Set up in seconds:</strong> admins paste or type an indented list instead of clicking through option screens.</li>
@@ -394,7 +394,7 @@ page("epic-progress/index.html", "Jira Epic Progress: % Complete by Story Points
   <li><strong>On every epic:</strong> a Progress panel with done, in progress and to do, story points done, and time logged, remaining and estimated.</li>
   <li><strong>Sub-tasks included:</strong> time tracking uses Jira's aggregate fields, so work logged on sub-tasks counts.</li>
   <li><strong>What needs attention:</strong> overdue, unassigned and unestimated issues are flagged.</li>
-  <li><strong>All epics of a project on one page:</strong> progress bars, points, time left and warnings, sorted by least progress or most work left.</li>
+  <li><strong>Epic progress report for the whole project:</strong> all epics on one page with progress bars, points, time left and warnings, sorted by least progress or most work left.</li>
   <li><strong>Works for stories too:</strong> any issue with sub-tasks gets the same roll-up.</li>
   <li><strong>Stores nothing:</strong> the app only reads Jira, as the person viewing it, so everyone sees only what they already may see.</li>
 </ul>
@@ -438,6 +438,8 @@ page("page-approval/index.html", "Confluence Page Approval Workflow with Sign-of
 </ol>
 <h2>FAQ</h2>
 <p><strong>Doesn't Confluence have approvals built in?</strong> Confluence's page status (such as <em>Verified</em>) and comments can act as a lightweight approval, but nothing resets when the page changes, so you can't tell whether the approved text is still the current text. Here every decision is tied to a page version. See <a href="/blog/confluence-page-approval-workflow/">how to set up a Confluence approval workflow</a>.</p>
+<p><strong>Is there a page approval macro?</strong> Yes. Add the <em>Approval status</em> macro to a page body to show its current approval status and version there, in addition to the status next to the author.</p>
+<p><strong>Can it be used for formal sign-off?</strong> Yes. Each approval records who signed off, when, and on which page version, and the audit trail keeps every request and decision.</p>
 <p><strong>Do approvers need edit permission?</strong> No. Anyone who can view the page and is named as approver can decide.</p>
 <p><strong>What counts as a change?</strong> A new published version of the page. Comments, labels and the app's own updates do not count.</p>
 <p><strong>What happens if my subscription ends?</strong> Statuses and history stay visible. New requests and decisions pause until the license is active again.</p>
@@ -468,6 +470,7 @@ page("qa-for-confluence/index.html", "Confluence Q&A: Questions and Answers Insi
 </ol>
 <h2>FAQ</h2>
 <p><strong>Is this an alternative to Questions for Confluence?</strong> Yes. The difference is that questions and answers here are ordinary Confluence pages and comments, so Confluence search, permissions and notifications work on them as usual. See <a href="/blog/questions-for-confluence-alternative/">looking for a Questions for Confluence alternative?</a></p>
+<p><strong>Can I build a Confluence FAQ with it?</strong> Yes. Solved questions appear in an FAQ view in the order your moderators choose, so the FAQ grows from real questions instead of being written once and forgotten. The Questions macro adds an Ask button to any page.</p>
 <p><strong>Where are questions stored?</strong> As pages under a "Questions" page in the space, with answers as comments. Votes and the accepted answer are stored as page properties.</p>
 <p><strong>A new question doesn't show in the FAQ yet.</strong> Confluence search can take a few seconds to index changes.</p>
 <p><strong>What happens if my subscription ends?</strong> Everything stays readable in Confluence. Asking, answering and voting through the app pause until the license is active again.</p>
