@@ -409,6 +409,112 @@ North America
   <li><strong>A field to filter and report on, and you're fine maintaining rules:</strong> the automation field.</li>
   <li><strong>Progress by story points and time, with sub-tasks, across all epics, always up to date:</strong> an app.</li>
 </ul>
+<p>Need a chart over time instead of today's numbers? See <a href="/blog/jira-epic-burndown-burnup/">epic burndown and burnup in Jira Cloud</a>.</p>
+""",
+    },
+    {
+        "slug": "jira-sprint-burndown-dashboard",
+        "app": "burndown",
+        "live": True,
+        "title": "Jira sprint burndown chart: how to read it and put it on a dashboard",
+        "date": "December 2026", "iso": "2026-12-13", "minutes": 5,
+        "desc": "Where to find the sprint burndown in Jira Cloud, how to read the guideline and scope changes, burndown vs burnup, and how to show it on a team dashboard.",
+        "body": """
+<p class="lead">The sprint burndown answers one question every day of the sprint: are we going to finish what we committed to? Here is where to find it in Jira Cloud, how to read it, and how to get it in front of the team instead of three clicks deep in the board.</p>
+
+<h2>Where the burndown lives in Jira</h2>
+<ol>
+  <li>Open your Scrum board.</li>
+  <li>Choose <strong>Reports</strong> in the sidebar, then <strong>Burndown chart</strong> (Jira also has a <strong>Burnup report</strong> next to it).</li>
+  <li>Pick the sprint from the dropdown.</li>
+</ol>
+<p>The chart measures whatever the board's <strong>estimation statistic</strong> is set to: story points, original time estimate or issue count. You change it in <em>Board settings → Estimation</em>, which changes it for everyone using that board.</p>
+
+<h2>How to read it</h2>
+<ul>
+  <li><strong>The guideline</strong> (grey) is a straight line from the sprint's committed work down to zero on the last day. It's a reference, not a plan.</li>
+  <li><strong>Remaining work</strong> (red) steps down when issues move to a Done status. Long flat stretches usually mean work is finished but not moved, or stories are too big to close inside a few days.</li>
+  <li><strong>Steps up</strong> mean scope was added mid-sprint or an estimate went up.</li>
+  <li><strong>Above the guideline</strong> near the end means the sprint is at risk; well below it early can mean the sprint was under-planned.</li>
+</ul>
+
+<h2>Burndown or burnup?</h2>
+<p>A <strong>burndown</strong> shows what's left. A <strong>burnup</strong> shows two lines, total scope and completed work, so you can tell "we're slow" apart from "scope keeps growing". If your sprints change a lot after they start, the burnup tells the more honest story.</p>
+
+<h2>Getting it on a dashboard</h2>
+<p>Teams look at dashboards in stand-ups and on screens; few people open board reports every day. Your options:</p>
+<ul>
+  <li><strong>Link the report:</strong> add the report URL to the dashboard with a text gadget. Simple, but it's still a click away.</li>
+  <li><strong>Jira's built-in gadgets:</strong> check <em>Dashboard → Edit → Add gadget</em> for sprint gadgets available on your site, such as days remaining or sprint health.</li>
+  <li><strong>A burndown gadget app:</strong> shows the chart itself on the dashboard.</li>
+</ul>
+<p><a href="/burndown/">Sprint Burndown &amp; Burnup for Jira</a> is ours:</p>
+<ul>
+  <li>Burndown <strong>or</strong> burnup for the active sprint (it follows the board) or any chosen sprint.</li>
+  <li>Each gadget picks its own measure: story points, issue count or original estimate in hours, without changing the board's settings.</li>
+  <li>An <strong>on track / behind</strong> status that compares completed work with the guideline, and days left.</li>
+  <li>Weekends skipped by default, so the guideline is realistic.</li>
+</ul>
+<p>It only reads Jira, stores nothing, runs entirely on Atlassian and is free for up to 10 users.</p>
+
+<h2>Tips for a burndown that means something</h2>
+<ul>
+  <li>Split stories so each one can be finished in two or three days; otherwise the line stays flat until the last day.</li>
+  <li>Agree that "done" means the issue is in a Done status, not "done on my machine".</li>
+  <li>Use the same measure in planning and in the chart: if you plan in story points, chart story points.</li>
+</ul>
+""",
+    },
+    {
+        "slug": "jira-epic-burndown-burnup",
+        "app": "epic-progress",
+        "also": ("burndown",),
+        "live": True,
+        "title": "Epic burndown and burnup in Jira Cloud: your options",
+        "date": "December 2026", "iso": "2026-12-13", "minutes": 5,
+        "desc": "How to track an epic over time in Jira Cloud: the Epic burndown report, the Epic report, a burnup from JQL, and % complete for every epic at once.",
+        "body": """
+<p class="lead">A sprint burndown tells you about two weeks. Stakeholders usually ask a bigger question: when will this epic be done? Jira Cloud gives you a few ways to answer it, each with its limits.</p>
+
+<h2>Option 1: The Epic burndown report</h2>
+<ol>
+  <li>Open your Scrum board and choose <strong>Reports → Epic burndown</strong>.</li>
+  <li>Pick the epic.</li>
+</ol>
+<p>Each bar is a sprint: work completed, work remaining, and work added or removed. Based on your team's velocity over recent sprints, Jira estimates how many sprints are left.</p>
+<p><strong>Good for:</strong> "how many more sprints?" for one epic.</p>
+<p><strong>Watch out for:</strong></p>
+<ul>
+  <li>It works on Scrum boards and counts work by sprint, so Kanban teams don't get it.</li>
+  <li>Predictions use estimated work only; with many unestimated issues they aren't reliable.</li>
+  <li>One epic at a time.</li>
+</ul>
+
+<h2>Option 2: The Epic report</h2>
+<p>Under <strong>Reports → Epic report</strong> you see one epic's completed and remaining issues and how the remaining work changed over time, with the list of issues underneath.</p>
+<p><strong>Good for:</strong> checking what's left in an epic and what was added along the way.</p>
+
+<h2>Option 3: An epic burnup from a filter</h2>
+<p>If you need a burnup (total scope vs. completed), create a filter such as <code>parent = ABC-123</code> and use a <strong>Created vs. Resolved</strong> chart on a dashboard. The "created" line is your scope growing; the "resolved" line is work finished.</p>
+<p><strong>Watch out for:</strong> it counts issues, not story points, and "resolved" depends on your workflow setting a resolution.</p>
+
+<h2>Option 4: % complete for every epic at once</h2>
+<p>Often the real question is not a chart for one epic but "which of our epics are behind?". <a href="/epic-progress/">Epic Progress for Jira</a> is ours. It's not a burndown chart; it shows where each epic stands right now:</p>
+<ul>
+  <li>% done by <strong>story points</strong> and by <strong>issue count</strong>, side by side.</li>
+  <li>Time logged and remaining, <strong>including sub-tasks</strong>.</li>
+  <li>Overdue, unassigned and unestimated issues flagged.</li>
+  <li><strong>Every epic of a project on one page</strong>, sorted by least progress or most work left.</li>
+</ul>
+<p>It reads Jira with your permissions, stores no issue data, runs entirely on Atlassian and is free for up to 10 users. For the sprint itself, <a href="/burndown/">Sprint Burndown &amp; Burnup</a> puts the sprint chart on your dashboard.</p>
+
+<h2>Which one should you use?</h2>
+<ul>
+  <li><strong>"How many sprints until this epic is done?"</strong> The Epic burndown report.</li>
+  <li><strong>"What's left in this epic and what got added?"</strong> The Epic report.</li>
+  <li><strong>Scope vs. done over time, on a dashboard:</strong> a Created vs. Resolved chart on the epic's filter.</li>
+  <li><strong>"Which epics are behind?"</strong> across a whole project, by points and time: an epic progress app.</li>
+</ul>
 """,
     },
 ]

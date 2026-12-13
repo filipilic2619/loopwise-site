@@ -17,6 +17,7 @@ GSC_VERIFY = None   # Google Search Console HTML-tag verification code (public)
 MARKETPLACE = "https://marketplace.atlassian.com/search?query=Loopwise"  # per-app listing URLs once approved
 
 ROOT = Path(__file__).parent
+from guides import GUIDES as _GUIDES
 import hashlib
 CSS_V = hashlib.md5((ROOT / "style.css").read_bytes()).hexdigest()[:8]
 
@@ -97,8 +98,16 @@ def app_hero(slug, body):
   {first}
 </section>
 {f'<div class="gallery two">{gallery}</div>' if len(shots) > 1 else ''}
-<div class="prose">{rest}</div>
+<div class="prose">{rest}{guides_block(slug)}</div>
 """
+
+
+def guides_block(slug):
+    """Links from an app page to its how-to guides, so readers (and search engines) find them."""
+    gs = [g for g in _GUIDES if (g["app"] == slug or slug in g.get("also", ())) and g["live"]]
+    if not gs:
+        return ""
+    return "<h2>Guides</h2><ul>" + "".join(f'<li><a href="/blog/{g["slug"]}/">{escape(g["title"])}</a></li>' for g in gs) + "</ul>"
 
 
 PAGES = []
@@ -219,11 +228,11 @@ page("index.html", "Loopwise Labs | Apps for Jira and Confluence Cloud",
 </section>
 """)
 
-page("cascading-select/index.html", "Cascading Select for Jira | Loopwise Labs",
-     "Multi-level cascading select custom field for Jira, up to six dependent levels.", f"""
+page("cascading-select/index.html", "Jira Cascading Select with More Than 2 Levels (up to 6) | Loopwise Labs",
+     "Jira's cascading select field stops at two levels. Cascading Select for Jira adds a multi-level cascading select custom field with up to six dependent levels.", f"""
 <div class="pill">Jira Cloud app</div>
-<h1>Cascading Select for Jira</h1>
-<p class="lead">Jira's built-in cascading select stops at two levels. This field goes up to six.</p>
+<h1>Multi-level cascading select for Jira, up to six levels</h1>
+<p class="lead">Jira's built-in cascading select stops at two levels. <strong>Cascading Select for Jira</strong> adds a field that goes up to six, such as Region › Country › City.</p>
 <ul class="features">
   <li><strong>Up to six dependent levels:</strong> each dropdown shows only the options under the one chosen above it, such as Region › Country › City or Product › Component › Area.</li>
   <li><strong>Set up in seconds:</strong> admins paste or type an indented list instead of clicking through option screens.</li>
@@ -238,6 +247,8 @@ page("cascading-select/index.html", "Cascading Select for Jira | Loopwise Labs",
   <li>In <em>Settings → Work items → Fields</em>, create a field of type <em>Multi-level select (Loopwise)</em> and add it to your screens.</li>
   <li>Open the field's context and <em>Edit custom field config</em>, enter the option tree and save.</li>
 </ol>
+<h2>Why not the built-in cascading select?</h2>
+<p>Jira's <em>Select List (cascading)</em> field has exactly two levels: a parent and a child. The usual workarounds for a third level are a second, separate select list (which doesn't depend on the first two, so "Germany › Paris" gets through) or combined options like "Europe – Germany" (the list grows with every pair). A multi-level field keeps every level dependent on the one above it, in one field.</p>
 <h2>FAQ</h2>
 <p><strong>How do I search?</strong> Use the full value, for example <code>Location = "Europe › Germany › Berlin"</code>, or several values with <code>in (…)</code>.</p>
 <p><strong>Team-managed projects?</strong> Jira supports app fields in company-managed projects.</p>
@@ -269,11 +280,11 @@ page("sprint-capacity/index.html", "Sprint Capacity for Jira | Loopwise Labs",
 <p>Questions? <a href="/support/">Contact support</a>.</p>
 """)
 
-page("burndown/index.html", "Sprint Burndown & Burnup for Jira | Loopwise Labs",
-     "Sprint burndown and burnup dashboard gadget for Jira: story points, issue count or hours.", f"""
+page("burndown/index.html", "Jira Sprint Burndown & Burnup Chart Gadget for Dashboards | Loopwise Labs",
+     "Put a sprint burndown or burnup chart on any Jira Cloud dashboard: story points, issue count or hours, weekends skipped, and an on-track or behind status.", f"""
 <div class="pill">Jira Cloud app</div>
-<h1>Sprint Burndown &amp; Burnup for Jira</h1>
-<p class="lead">The sprint chart your team actually looks at, right on the Jira dashboard.</p>
+<h1>Sprint burndown and burnup chart for your Jira dashboard</h1>
+<p class="lead"><strong>Sprint Burndown &amp; Burnup for Jira</strong> puts the sprint chart your team actually looks at right on the Jira dashboard, next to your other gadgets.</p>
 <ul class="features">
   <li><strong>Burndown or burnup</strong> for the active sprint (follows the board) or any chosen sprint.</li>
   <li><strong>Your measure:</strong> story points, issue count or original estimate in hours.</li>
@@ -289,6 +300,8 @@ page("burndown/index.html", "Sprint Burndown & Burnup for Jira | Loopwise Labs",
 </ol>
 <h2>FAQ</h2>
 <p><strong>Issues added mid-sprint?</strong> The chart uses the sprint's current issues for the whole sprint.</p>
+<p><strong>How is this different from the board's Burndown report?</strong> Jira's own report lives under <em>Board → Reports</em> and follows the board's estimation setting. This gadget sits on a dashboard, lets each gadget choose its own measure (points, issues or hours), shows burnup as well as burndown, and says whether the sprint is on track.</p>
+<p><strong>Does it show an epic burndown?</strong> No, it charts sprints. For an epic, Jira's Scrum boards have an <em>Epic burndown</em> report, and <a href="/epic-progress/">Epic Progress</a> shows % complete for every epic at once. See <a href="/blog/jira-epic-burndown-burnup/">epic burndown and burnup in Jira</a>.</p>
 <p>Questions? <a href="/support/">Contact support</a>.</p>
 """)
 
@@ -372,11 +385,11 @@ page("issue-templates/index.html", "Issue Templates for Jira | Loopwise Labs",
 <p>Questions? <a href="/support/">Contact support</a>.</p>
 """)
 
-page("epic-progress/index.html", "Epic Progress for Jira | Loopwise Labs",
-     "Epic progress for Jira: done, in progress and to do, story points and time tracking rolled up from child issues and sub-tasks.", f"""
+page("epic-progress/index.html", "Jira Epic Progress: % Complete by Story Points and Time | Loopwise Labs",
+     "See epic progress in Jira Cloud: % complete by issues, story points and time, rolled up from child issues and sub-tasks, for one epic or every epic in a project.", f"""
 <div class="pill">Jira Cloud app</div>
-<h1>Epic Progress for Jira</h1>
-<p class="lead">How far along is this epic, really? Issues, story points and time in one place, without building a dashboard.</p>
+<h1>Epic progress in Jira: % complete by issues, story points and time</h1>
+<p class="lead">How far along is this epic, really? <strong>Epic Progress for Jira</strong> shows issues, story points and time in one place, without building a dashboard.</p>
 <ul class="features">
   <li><strong>On every epic:</strong> a Progress panel with done, in progress and to do, story points done, and time logged, remaining and estimated.</li>
   <li><strong>Sub-tasks included:</strong> time tracking uses Jira's aggregate fields, so work logged on sub-tasks counts.</li>
@@ -392,17 +405,19 @@ page("epic-progress/index.html", "Epic Progress for Jira | Loopwise Labs",
   <li>For a project overview, open the <em>Epic progress</em> tab in the project.</li>
 </ol>
 <h2>FAQ</h2>
+<p><strong>Isn't Jira's progress bar enough?</strong> The bar on an epic counts child issues, so nine tiny tasks done and one big story left looks 90% finished. This app also weighs progress by story points and time, includes sub-tasks, and lists every epic of a project on one page. More in <a href="/blog/jira-epic-progress-percentage/">epic % complete in Jira Cloud</a>.</p>
+<p><strong>Is this an epic burndown chart?</strong> No. It shows where each epic stands now. For a chart over sprints, see <a href="/blog/jira-epic-burndown-burnup/">epic burndown and burnup in Jira</a>.</p>
 <p><strong>Which story points field is used?</strong> The app finds "Story Points" and "Story point estimate" automatically, in company-managed and team-managed projects.</p>
 <p><strong>How is time shown?</strong> In Jira's format with 8-hour days and 5-day weeks.</p>
 <p><strong>What happens if my subscription ends?</strong> The panel and page show a notice until the license is active again. Nothing is stored, so there is nothing to clean up.</p>
 <p>Questions? <a href="/support/">Contact support</a>.</p>
 """)
 
-page("page-approval/index.html", "Page Approval for Confluence | Loopwise Labs",
-     "Page approvals for Confluence: approvers, all/any rules, due dates, audit trail, and approvals that expire when the page changes.", f"""
+page("page-approval/index.html", "Confluence Page Approval Workflow with Sign-off and Audit Trail | Loopwise Labs",
+     "Page approval for Confluence Cloud: request approval, pick approvers, all or any rule, due dates, an audit trail per version, and approvals that expire when the page changes.", f"""
 <div class="pill">Confluence Cloud app</div>
-<h1>Page Approval for Confluence</h1>
-<p class="lead">Know which version of a page was approved, by whom and when, and see at a glance when it changed afterwards.</p>
+<h1>Confluence page approval with version-locked sign-off</h1>
+<p class="lead"><strong>Page Approval for Confluence</strong>: know which version of a page was approved, by whom and when, and see at a glance when it changed afterwards.</p>
 <ul class="features">
   <li><strong>Status next to the author:</strong> every page shows <em>Approval pending 1/2</em>, <em>Approved v5</em>, <em>Changes requested</em> or <em>Approval outdated</em> at the top.</li>
   <li><strong>Approvals that expire:</strong> when an approved page gets a new version it is marked <em>outdated</em>. If the page changes during review, earlier decisions are reset so nobody approves text they haven't seen.</li>
@@ -422,17 +437,18 @@ page("page-approval/index.html", "Page Approval for Confluence | Loopwise Labs",
   <li>Optional: add the <em>Approval status</em> macro to a page body.</li>
 </ol>
 <h2>FAQ</h2>
+<p><strong>Doesn't Confluence have approvals built in?</strong> Confluence's page status (such as <em>Verified</em>) and comments can act as a lightweight approval, but nothing resets when the page changes, so you can't tell whether the approved text is still the current text. Here every decision is tied to a page version. See <a href="/blog/confluence-page-approval-workflow/">how to set up a Confluence approval workflow</a>.</p>
 <p><strong>Do approvers need edit permission?</strong> No. Anyone who can view the page and is named as approver can decide.</p>
 <p><strong>What counts as a change?</strong> A new published version of the page. Comments, labels and the app's own updates do not count.</p>
 <p><strong>What happens if my subscription ends?</strong> Statuses and history stay visible. New requests and decisions pause until the license is active again.</p>
 <p>Questions? <a href="/support/">Contact support</a>.</p>
 """)
 
-page("qa-for-confluence/index.html", "Q&A for Confluence | Loopwise Labs",
-     "Questions and answers inside Confluence, built on real pages: native search, permissions and notifications.", f"""
+page("qa-for-confluence/index.html", "Confluence Q&A: Questions and Answers Inside Confluence Cloud | Loopwise Labs",
+     "Questions and answers in Confluence Cloud, built on real pages: a Questions for Confluence alternative with native search, permissions, accepted answers and voting.", f"""
 <div class="pill">Confluence Cloud app</div>
-<h1>Q&amp;A for Confluence</h1>
-<p class="lead">Your team's questions and answers, inside Confluence, where the knowledge already lives.</p>
+<h1>Questions and answers inside Confluence</h1>
+<p class="lead"><strong>Q&amp;A for Confluence</strong> keeps your team's questions and answers inside Confluence, where the knowledge already lives.</p>
 <ul class="features">
   <li><strong>Search that finds answers:</strong> questions are real Confluence pages and answers are comments, so Confluence search covers both, not just titles.</li>
   <li><strong>Permissions you already have:</strong> each space's permissions decide who can see, ask and answer.</li>
@@ -451,6 +467,7 @@ page("qa-for-confluence/index.html", "Q&A for Confluence | Loopwise Labs",
   <li>Optional: add the <em>Questions (Q&amp;A)</em> macro to any page.</li>
 </ol>
 <h2>FAQ</h2>
+<p><strong>Is this an alternative to Questions for Confluence?</strong> Yes. The difference is that questions and answers here are ordinary Confluence pages and comments, so Confluence search, permissions and notifications work on them as usual. See <a href="/blog/questions-for-confluence-alternative/">looking for a Questions for Confluence alternative?</a></p>
 <p><strong>Where are questions stored?</strong> As pages under a "Questions" page in the space, with answers as comments. Votes and the accepted answer are stored as page properties.</p>
 <p><strong>A new question doesn't show in the FAQ yet.</strong> Confluence search can take a few seconds to index changes.</p>
 <p><strong>What happens if my subscription ends?</strong> Everything stays readable in Confluence. Asking, answering and voting through the app pause until the license is active again.</p>

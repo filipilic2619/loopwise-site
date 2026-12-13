@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cascading Select for Jira | Loopwise Labs</title>
-<meta name="description" content="Multi-level cascading select custom field for Jira, up to six dependent levels.">
+<title>Jira Cascading Select with More Than 2 Levels (up to 6) | Loopwise Labs</title>
+<meta name="description" content="Jira's cascading select field stops at two levels. Cascading Select for Jira adds a multi-level cascading select custom field with up to six dependent levels.">
 <link rel="canonical" href="https://loopwiselabs.app/cascading-select/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Cascading Select for Jira | Loopwise Labs">
-<meta property="og:description" content="Multi-level cascading select custom field for Jira, up to six dependent levels.">
+<meta property="og:title" content="Jira Cascading Select with More Than 2 Levels (up to 6) | Loopwise Labs">
+<meta property="og:description" content="Jira's cascading select field stops at two levels. Cascading Select for Jira adds a multi-level cascading select custom field with up to six dependent levels.">
 <meta property="og:url" content="https://loopwiselabs.app/cascading-select/">
 <meta property="og:image" content="https://loopwiselabs.app/assets/apps/cascading-select/shot-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,8 +26,8 @@
 <section class="app-hero">
   <div>
     <div class="head"><img class="app-logo" src="/assets/apps/cascading-select/logo.png" alt="" width="64" height="64"><div><span class="pill">Jira Cloud app · Runs on Atlassian</span></div></div>
-    <h1>Cascading Select for Jira</h1>
-    <p class="lead">Jira's built-in cascading select stops at two levels. This field goes up to six.</p>
+    <h1>Multi-level cascading select for Jira, up to six levels</h1>
+    <p class="lead">Jira's built-in cascading select stops at two levels. <strong>Cascading Select for Jira</strong> adds a field that goes up to six, such as Region › Country › City.</p>
     <div class="actions"><a class="btn" href="https://marketplace.atlassian.com/apps/2817071446">Get it on the Atlassian Marketplace</a><a class="btn ghost" href="/support/">Questions? Contact support</a></div>
   </div>
   <div class="app-shot"><a href="/assets/apps/cascading-select/shot-1.jpg"><img src="/assets/apps/cascading-select/shot-1.jpg" alt="Up to six dependent levels"></a></div>
@@ -48,12 +48,14 @@
   <li>In <em>Settings → Work items → Fields</em>, create a field of type <em>Multi-level select (Loopwise)</em> and add it to your screens.</li>
   <li>Open the field's context and <em>Edit custom field config</em>, enter the option tree and save.</li>
 </ol>
+<h2>Why not the built-in cascading select?</h2>
+<p>Jira's <em>Select List (cascading)</em> field has exactly two levels: a parent and a child. The usual workarounds for a third level are a second, separate select list (which doesn't depend on the first two, so "Germany › Paris" gets through) or combined options like "Europe – Germany" (the list grows with every pair). A multi-level field keeps every level dependent on the one above it, in one field.</p>
 <h2>FAQ</h2>
 <p><strong>How do I search?</strong> Use the full value, for example <code>Location = "Europe › Germany › Berlin"</code>, or several values with <code>in (…)</code>.</p>
 <p><strong>Team-managed projects?</strong> Jira supports app fields in company-managed projects.</p>
 <p><strong>What is stored?</strong> The option tree (the text you enter) and the chosen values. No personal data.</p>
 <p>Questions? <a href="/support/">Contact support</a>.</p>
-</div>
+<h2>Guides</h2><ul><li><a href="/blog/jira-cascading-select-more-levels/">Jira cascading select with more than two levels</a></li></ul></div>
 
 </div></main>
 <footer><div class="wrap wide">

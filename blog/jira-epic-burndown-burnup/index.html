@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epic burndown and burnup in Jira Cloud: your options | Loopwise Labs</title>
+<meta name="description" content="How to track an epic over time in Jira Cloud: the Epic burndown report, the Epic report, a burnup from JQL, and % complete for every epic at once.">
+<link rel="canonical" href="https://loopwiselabs.app/blog/jira-epic-burndown-burnup/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Epic burndown and burnup in Jira Cloud: your options | Loopwise Labs">
+<meta property="og:description" content="How to track an epic over time in Jira Cloud: the Epic burndown report, the Epic report, a burnup from JQL, and % complete for every epic at once.">
+<meta property="og:url" content="https://loopwiselabs.app/blog/jira-epic-burndown-burnup/">
+<meta property="og:image" content="https://loopwiselabs.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css?v=aac7e42c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23323ea8'/%3E%3Cpath d='M9 16a7 7 0 0 1 12-5' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M23 16a7 7 0 0 1-12 5' stroke='%23a5b4fc' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Epic burndown and burnup in Jira Cloud: your options","datePublished":"2026-12-13","dateModified":"2026-12-13","description":"How to track an epic over time in Jira Cloud: the Epic burndown report, the Epic report, a burnup from JQL, and % complete for every epic at once.","author":{"@type":"Organization","name":"Loopwise Labs"},"mainEntityOfPage":"https://loopwiselabs.app/blog/jira-epic-burndown-burnup/"}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "792daecac342490b94ee892968cf1024"}'></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="/"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23323ea8'/%3E%3Cpath d='M9 16a7 7 0 0 1 12-5' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M23 16a7 7 0 0 1-12 5' stroke='%23a5b4fc' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" alt="" width="28" height="28">Loopwise Labs</a>
+  <nav><a href="/#apps">Apps</a><a href="/services/">Custom apps</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<article class="prose post">
+<p class="meta"><a href="/blog/">Blog</a> · December 2026 · 5 min read</p>
+<h1>Epic burndown and burnup in Jira Cloud: your options</h1>
+
+<p class="lead">A sprint burndown tells you about two weeks. Stakeholders usually ask a bigger question: when will this epic be done? Jira Cloud gives you a few ways to answer it, each with its limits.</p>
+
+<h2>Option 1: The Epic burndown report</h2>
+<ol>
+  <li>Open your Scrum board and choose <strong>Reports → Epic burndown</strong>.</li>
+  <li>Pick the epic.</li>
+</ol>
+<p>Each bar is a sprint: work completed, work remaining, and work added or removed. Based on your team's velocity over recent sprints, Jira estimates how many sprints are left.</p>
+<p><strong>Good for:</strong> "how many more sprints?" for one epic.</p>
+<p><strong>Watch out for:</strong></p>
+<ul>
+  <li>It works on Scrum boards and counts work by sprint, so Kanban teams don't get it.</li>
+  <li>Predictions use estimated work only; with many unestimated issues they aren't reliable.</li>
+  <li>One epic at a time.</li>
+</ul>
+
+<h2>Option 2: The Epic report</h2>
+<p>Under <strong>Reports → Epic report</strong> you see one epic's completed and remaining issues and how the remaining work changed over time, with the list of issues underneath.</p>
+<p><strong>Good for:</strong> checking what's left in an epic and what was added along the way.</p>
+
+<h2>Option 3: An epic burnup from a filter</h2>
+<p>If you need a burnup (total scope vs. completed), create a filter such as <code>parent = ABC-123</code> and use a <strong>Created vs. Resolved</strong> chart on a dashboard. The "created" line is your scope growing; the "resolved" line is work finished.</p>
+<p><strong>Watch out for:</strong> it counts issues, not story points, and "resolved" depends on your workflow setting a resolution.</p>
+
+<h2>Option 4: % complete for every epic at once</h2>
+<p>Often the real question is not a chart for one epic but "which of our epics are behind?". <a href="/epic-progress/">Epic Progress for Jira</a> is ours. It's not a burndown chart; it shows where each epic stands right now:</p>
+<ul>
+  <li>% done by <strong>story points</strong> and by <strong>issue count</strong>, side by side.</li>
+  <li>Time logged and remaining, <strong>including sub-tasks</strong>.</li>
+  <li>Overdue, unassigned and unestimated issues flagged.</li>
+  <li><strong>Every epic of a project on one page</strong>, sorted by least progress or most work left.</li>
+</ul>
+<p>It reads Jira with your permissions, stores no issue data, runs entirely on Atlassian and is free for up to 10 users. For the sprint itself, <a href="/burndown/">Sprint Burndown &amp; Burnup</a> puts the sprint chart on your dashboard.</p>
+
+<h2>Which one should you use?</h2>
+<ul>
+  <li><strong>"How many sprints until this epic is done?"</strong> The Epic burndown report.</li>
+  <li><strong>"What's left in this epic and what got added?"</strong> The Epic report.</li>
+  <li><strong>Scope vs. done over time, on a dashboard:</strong> a Created vs. Resolved chart on the epic's filter.</li>
+  <li><strong>"Which epics are behind?"</strong> across a whole project, by points and time: an epic progress app.</li>
+</ul>
+
+</article>
+
+<section class="cta-band">
+  <h2>Epic Progress for Jira</h2>
+  <p>See how far every epic really is: issues, story points and time, rolled up with sub-tasks. Free for up to 10 users, and it runs entirely on Atlassian.</p>
+  <div class="actions"><a class="btn" href="https://marketplace.atlassian.com/apps/2453250247">Get it on the Atlassian Marketplace</a><a class="btn ghost" href="/epic-progress/">How it works</a></div>
+</section>
+
+</div></main>
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><strong>Loopwise Labs</strong><p>Small, reliable apps for Jira and Confluence Cloud, built on Atlassian Forge.</p></div>
+    <div><strong>Apps</strong><div class="foot-apps"><a href="/recurring-issues/">Recurring Issues</a><a href="/epic-progress/">Epic Progress</a><a href="/issue-templates/">Issue Templates</a><a href="/sprint-capacity/">Sprint Capacity</a><a href="/burndown/">Sprint Burndown &amp; Burnup</a><a href="/cascading-select/">Cascading Select</a><a href="/qa-for-confluence/">Q&amp;A</a><a href="/gantt/">Gantt Chart</a><a href="/page-approval/">Page Approval</a></div><a class="foot-all" href="/#apps">All 20 apps →</a></div>
+    <div><strong>Company</strong><a href="/services/">Custom apps</a><a href="/forge-starter-kit/">Forge Starter Kit</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="/privacy/">Privacy policy</a><a href="/security/">Security</a><a href="/terms/">End user terms</a><a href="/dpa/">Data processing agreement</a><a href="mailto:support@loopwiselabs.app">support@loopwiselabs.app</a></div>
+  </div>
+  <p class="legal">© 2026 Loopwise Labs · Filip Code, Serbia · MB 65422174 · PIB 111454976</p>
+</div></footer>
+</body>
+</html>
