@@ -32,7 +32,7 @@ APPS = [
     ("sprint-capacity", "Sprint Capacity", "Jira", "See who is over or under capacity in a sprint, in hours or story points, with days off included.",
      ["Capacity vs. load for every person", "Hours or story points", "Spot overload before the sprint starts"], None),
     ("burndown", "Sprint Burndown & Burnup", "Jira", "Sprint burndown or burnup on your dashboard, by story points, issues or hours.",
-     ["Burndown on your dashboard", "Points, issues or hours", "Burnup for scope and progress"], None),
+     ["Burndown on your dashboard", "Per person or whole team", "Points, issues or hours"], None),
     ("cascading-select", "Cascading Select", "Jira", "A select field with up to six dependent levels, set up from a simple indented list.",
      ["Up to six dependent levels", "Options from an indented list", "Clean values everywhere"], None),
     ("qa-for-confluence", "Q&A", "Confluence", "Ask and answer questions inside Confluence, with search that finds answers, not just titles.",
@@ -281,24 +281,27 @@ page("sprint-capacity/index.html", "Sprint Capacity for Jira | Loopwise Labs",
 """)
 
 page("burndown/index.html", "Jira Sprint Burndown & Burnup Chart Gadget for Dashboards | Loopwise Labs",
-     "Put a sprint burndown or burnup chart on any Jira Cloud dashboard: story points, issue count or hours, weekends skipped, and an on-track or behind status.", f"""
+     "Put a sprint burndown or burnup chart on any Jira Cloud dashboard: story points, issue count or hours, for the whole team or per person, with an on-track or behind status.", f"""
 <div class="pill">Jira Cloud app</div>
 <h1>Sprint burndown and burnup chart for your Jira dashboard</h1>
 <p class="lead"><strong>Sprint Burndown &amp; Burnup for Jira</strong> puts the sprint chart your team actually looks at right on the Jira dashboard, next to your other gadgets.</p>
 <ul class="features">
   <li><strong>Burndown or burnup</strong> for the active sprint (follows the board) or any chosen sprint.</li>
   <li><strong>Your measure:</strong> story points, issue count or original estimate in hours.</li>
+  <li><strong>Burndown per person:</strong> chart one person's work (or the unassigned work), or list done and remaining work for every assignee under the chart.</li>
   <li><strong>On track or behind:</strong> compares completed work with the guideline and shows days left.</li>
   <li><strong>Weekends skipped</strong> by default, so the guideline is realistic.</li>
-  <li><strong>Stores nothing:</strong> the gadget reads Jira and shows totals only.</li>
+  <li><strong>Stores nothing:</strong> the gadget reads Jira and shows totals; names come from Jira itself.</li>
 </ul>
 <h2>Getting started</h2>
 <ol>
   <li>Install the app from the Atlassian Marketplace.</li>
   <li>On a Jira dashboard click <em>Edit → Add gadget → Sprint Burndown &amp; Burnup</em>.</li>
-  <li>Choose the board, measure and chart type, and save.</li>
+  <li>Choose the board, measure, chart type and whose work to show, and save.</li>
 </ol>
 <h2>FAQ</h2>
+<p><strong>Can I see the sprint burndown per person?</strong> Yes. In the gadget settings set <em>Whose work</em> to one person to chart only their work, or to <em>Unassigned work</em>. With <em>Everyone in the sprint</em>, a <em>Work per person</em> table under the chart shows done and remaining work and open issues for each assignee, by points, issues or original estimate hours. It uses each issue's current assignee.</p>
+<p><strong>Jira already has a Sprint burndown gadget. Why this one?</strong> Use the built-in gadget if it covers you. This one adds burnup, a per-person view, a choice of story points, issue count or hours for each gadget, and an on-track or behind status.</p>
 <p><strong>Issues added mid-sprint?</strong> The chart uses the sprint's current issues for the whole sprint.</p>
 <p><strong>How is this different from the board's Burndown report?</strong> Jira's own report lives under <em>Board → Reports</em> and follows the board's estimation setting. This gadget sits on a dashboard, lets each gadget choose its own measure (points, issues or hours), shows burnup as well as burndown, and says whether the sprint is on track.</p>
 <p><strong>Does it show an epic burndown?</strong> No, it charts sprints. For an epic, Jira's Scrum boards have an <em>Epic burndown</em> report, and <a href="/epic-progress/">Epic Progress</a> shows % complete for every epic at once. See <a href="/blog/jira-epic-burndown-burnup/">epic burndown and burnup in Jira</a>.</p>
