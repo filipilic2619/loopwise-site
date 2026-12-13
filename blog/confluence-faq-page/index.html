@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to create an FAQ in Confluence Cloud (and keep it up to date) | Loopwise Labs</title>
+<meta name="description" content="Three ways to build a Confluence FAQ: one page with expandable answers, one page per question, or an FAQ that grows from real questions your team asks.">
+<link rel="canonical" href="https://loopwiselabs.app/blog/confluence-faq-page/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to create an FAQ in Confluence Cloud (and keep it up to date) | Loopwise Labs">
+<meta property="og:description" content="Three ways to build a Confluence FAQ: one page with expandable answers, one page per question, or an FAQ that grows from real questions your team asks.">
+<meta property="og:url" content="https://loopwiselabs.app/blog/confluence-faq-page/">
+<meta property="og:image" content="https://loopwiselabs.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css?v=aac7e42c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23323ea8'/%3E%3Cpath d='M9 16a7 7 0 0 1 12-5' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M23 16a7 7 0 0 1-12 5' stroke='%23a5b4fc' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to create an FAQ in Confluence Cloud (and keep it up to date)","datePublished":"2026-12-13","dateModified":"2026-12-13","description":"Three ways to build a Confluence FAQ: one page with expandable answers, one page per question, or an FAQ that grows from real questions your team asks.","author":{"@type":"Organization","name":"Loopwise Labs"},"mainEntityOfPage":"https://loopwiselabs.app/blog/confluence-faq-page/"}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "792daecac342490b94ee892968cf1024"}'></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="/"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23323ea8'/%3E%3Cpath d='M9 16a7 7 0 0 1 12-5' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M23 16a7 7 0 0 1-12 5' stroke='%23a5b4fc' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" alt="" width="28" height="28">Loopwise Labs</a>
+  <nav><a href="/#apps">Apps</a><a href="/services/">Custom apps</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<article class="prose post">
+<p class="meta"><a href="/blog/">Blog</a> · December 2026 · 4 min read</p>
+<h1>How to create an FAQ in Confluence Cloud (and keep it up to date)</h1>
+
+<p class="lead">Most Confluence FAQs are written once, look great for a month, and then slowly go stale. Here are three ways to build one, from the quickest to the one that keeps itself current.</p>
+
+<h2>Option 1: One FAQ page with expandable answers</h2>
+<p>The quickest start. Create a page called "FAQ" and, for each question:</p>
+<ol>
+  <li>add the question as a <strong>heading</strong>, so it shows in search and in a table of contents;</li>
+  <li>put the answer inside an <strong>Expand</strong> element, so the page stays short and people open only what they need;</li>
+  <li>add a <strong>Table of contents</strong> macro at the top, so readers can jump to a question.</li>
+</ol>
+<p>This works well for up to a few dozen questions maintained by one person. It breaks down when:</p>
+<ul>
+  <li>people cannot add their own questions, so they keep asking in chat;</li>
+  <li>nobody knows which answers are outdated;</li>
+  <li>the page grows so long that search sends people to the page, not to the answer.</li>
+</ul>
+
+<h2>Option 2: One page per question</h2>
+<p>Create a parent page "FAQ" and one child page per question, using a simple page template (question as the title, answer in the body, owner and "last checked" date at the top). Confluence search now lands on the exact answer, and each page can have its own owner.</p>
+<p>The downside is upkeep: someone has to notice new questions in chat, turn them into pages, and decide the order on the parent page.</p>
+
+<h2>Option 3: Let the FAQ grow from real questions</h2>
+<p>The FAQs that stay current are the ones built from questions people actually ask. <a href="/qa-for-confluence/">Q&amp;A for Confluence</a> turns this into a routine:</p>
+<ol>
+  <li>People ask in Confluence instead of chat. Each question is a <strong>real Confluence page</strong> and each answer a comment, so search finds the words inside answers.</li>
+  <li>The asker or a space moderator marks the best answer as <strong>accepted</strong>.</li>
+  <li>Solved questions show in an <strong>FAQ view</strong>, in the order your moderators choose.</li>
+  <li>An <strong>Unanswered</strong> queue shows experts what is still open.</li>
+</ol>
+<p>Space permissions decide who can see and answer, and the questions stay in Confluence as normal pages if you ever uninstall the app.</p>
+
+<h2>Tips for any Confluence FAQ</h2>
+<ul>
+  <li><strong>Write questions the way people ask them</strong>: "How do I get VPN access?" rather than "VPN access procedure". That is what they type into search.</li>
+  <li><strong>Seed it with the ten questions you hear most</strong> before you announce it.</li>
+  <li><strong>Answer in chat with a link</strong>, not the answer itself, so people learn where answers live.</li>
+  <li><strong>Give every answer an owner</strong> and review the list once a quarter.</li>
+</ul>
+<p>Related: <a href="/blog/confluence-questions-and-answers/">Internal Q&amp;A in Confluence</a> and <a href="/blog/questions-for-confluence-alternative/">Looking for a Questions for Confluence alternative?</a></p>
+
+</article>
+
+<section class="cta-band">
+  <h2>Q&amp;A for Confluence</h2>
+  <p>Ask and answer questions inside Confluence, with search that finds answers, not just titles. Free for up to 10 users, and it runs entirely on Atlassian.</p>
+  <div class="actions"><a class="btn" href="https://marketplace.atlassian.com/apps/2222518940">Get it on the Atlassian Marketplace</a><a class="btn ghost" href="/qa-for-confluence/">How it works</a></div>
+</section>
+
+</div></main>
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><strong>Loopwise Labs</strong><p>Small, reliable apps for Jira and Confluence Cloud, built on Atlassian Forge.</p></div>
+    <div><strong>Apps</strong><div class="foot-apps"><a href="/recurring-issues/">Recurring Issues</a><a href="/epic-progress/">Epic Progress</a><a href="/issue-templates/">Issue Templates</a><a href="/sprint-capacity/">Sprint Capacity</a><a href="/burndown/">Sprint Burndown &amp; Burnup</a><a href="/cascading-select/">Cascading Select</a><a href="/qa-for-confluence/">Q&amp;A</a><a href="/gantt/">Gantt Chart</a><a href="/page-approval/">Page Approval</a></div><a class="foot-all" href="/#apps">All 20 apps →</a></div>
+    <div><strong>Company</strong><a href="/services/">Custom apps</a><a href="/forge-starter-kit/">Forge Starter Kit</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="/privacy/">Privacy policy</a><a href="/security/">Security</a><a href="/terms/">End user terms</a><a href="/dpa/">Data processing agreement</a><a href="mailto:support@loopwiselabs.app">support@loopwiselabs.app</a></div>
+  </div>
+  <p class="legal">© 2026 Loopwise Labs · Filip Code, Serbia · MB 65422174 · PIB 111454976</p>
+</div></footer>
+</body>
+</html>

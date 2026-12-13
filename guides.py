@@ -517,4 +517,52 @@ North America
 </ul>
 """,
     },
+    {
+        "slug": "confluence-faq-page",
+        "app": "qa-for-confluence",
+        "live": True,
+        "title": "How to create an FAQ in Confluence Cloud (and keep it up to date)",
+        "date": "December 2026", "iso": "2026-12-13", "minutes": 4,
+        "desc": "Three ways to build a Confluence FAQ: one page with expandable answers, one page per question, or an FAQ that grows from real questions your team asks.",
+        "body": """
+<p class="lead">Most Confluence FAQs are written once, look great for a month, and then slowly go stale. Here are three ways to build one, from the quickest to the one that keeps itself current.</p>
+
+<h2>Option 1: One FAQ page with expandable answers</h2>
+<p>The quickest start. Create a page called "FAQ" and, for each question:</p>
+<ol>
+  <li>add the question as a <strong>heading</strong>, so it shows in search and in a table of contents;</li>
+  <li>put the answer inside an <strong>Expand</strong> element, so the page stays short and people open only what they need;</li>
+  <li>add a <strong>Table of contents</strong> macro at the top, so readers can jump to a question.</li>
+</ol>
+<p>This works well for up to a few dozen questions maintained by one person. It breaks down when:</p>
+<ul>
+  <li>people cannot add their own questions, so they keep asking in chat;</li>
+  <li>nobody knows which answers are outdated;</li>
+  <li>the page grows so long that search sends people to the page, not to the answer.</li>
+</ul>
+
+<h2>Option 2: One page per question</h2>
+<p>Create a parent page "FAQ" and one child page per question, using a simple page template (question as the title, answer in the body, owner and "last checked" date at the top). Confluence search now lands on the exact answer, and each page can have its own owner.</p>
+<p>The downside is upkeep: someone has to notice new questions in chat, turn them into pages, and decide the order on the parent page.</p>
+
+<h2>Option 3: Let the FAQ grow from real questions</h2>
+<p>The FAQs that stay current are the ones built from questions people actually ask. <a href="/qa-for-confluence/">Q&amp;A for Confluence</a> turns this into a routine:</p>
+<ol>
+  <li>People ask in Confluence instead of chat. Each question is a <strong>real Confluence page</strong> and each answer a comment, so search finds the words inside answers.</li>
+  <li>The asker or a space moderator marks the best answer as <strong>accepted</strong>.</li>
+  <li>Solved questions show in an <strong>FAQ view</strong>, in the order your moderators choose.</li>
+  <li>An <strong>Unanswered</strong> queue shows experts what is still open.</li>
+</ol>
+<p>Space permissions decide who can see and answer, and the questions stay in Confluence as normal pages if you ever uninstall the app.</p>
+
+<h2>Tips for any Confluence FAQ</h2>
+<ul>
+  <li><strong>Write questions the way people ask them</strong>: "How do I get VPN access?" rather than "VPN access procedure". That is what they type into search.</li>
+  <li><strong>Seed it with the ten questions you hear most</strong> before you announce it.</li>
+  <li><strong>Answer in chat with a link</strong>, not the answer itself, so people learn where answers live.</li>
+  <li><strong>Give every answer an owner</strong> and review the list once a quarter.</li>
+</ul>
+<p>Related: <a href="/blog/confluence-questions-and-answers/">Internal Q&amp;A in Confluence</a> and <a href="/blog/questions-for-confluence-alternative/">Looking for a Questions for Confluence alternative?</a></p>
+""",
+    },
 ]
