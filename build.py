@@ -49,12 +49,12 @@ APPS = [
 MP_IDS = {"recurring-issues": 2150623549, "epic-progress": 2453250247, "issue-templates": 552040668,
           "sprint-capacity": 2833788023, "burndown": 3135809348, "cascading-select": 2817071446,
           "qa-for-confluence": 2222518940, "page-approval": 3569242819, "gantt": 582578591,
-          "capacity-planner": 1453833724}
-LIVE = {"qa-for-confluence", "epic-progress", "sprint-capacity", "burndown", "issue-templates", "page-approval", "cascading-select", "recurring-issues", "gantt", "capacity-planner"}
+          "capacity-planner": 1453833724, "cost-tracker": 1075700653}
+LIVE = {"qa-for-confluence", "epic-progress", "sprint-capacity", "burndown", "issue-templates", "page-approval", "cascading-select", "recurring-issues", "gantt", "capacity-planner", "cost-tracker"}
 APPS = [a[:5] + (f"https://marketplace.atlassian.com/apps/{MP_IDS[a[0]]}" if a[0] in LIVE else a[5],) for a in APPS]
 from new_apps import NEW_APPS
 NEW_BY_SLUG = {n["slug"]: n for n in NEW_APPS}
-APPS += [(n["slug"], n["short"], n["product"], n["tagline"] + ".", [h[2] for h in n["highlights"]], None) for n in NEW_APPS]
+APPS += [(n["slug"], n["short"], n["product"], n["tagline"] + ".", [h[2] for h in n["highlights"]], f"https://marketplace.atlassian.com/apps/{MP_IDS[n['slug']]}" if n["slug"] in LIVE else None) for n in NEW_APPS]
 APP_BY_SLUG = {a[0]: a for a in APPS}
 SOON = [a[0] for a in APPS if a[0] not in LIVE]   # not on the Marketplace yet: shown as "Coming soon"
 OLD_NAMES = ["Recurring Issues for Jira", "Q&amp;A for Confluence", "Page Approval for Confluence", "Epic Progress for Jira",
