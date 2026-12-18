@@ -244,7 +244,7 @@ page("cascading-select/index.html", "Jira Select List (Cascading) with More Than
   <li><strong>Plain values:</strong> stored as text like <code>Europe › Germany › Berlin</code>, so they show up in exports, filters and dashboards.</li>
   <li><strong>Create, edit and transition screens</strong> in company-managed projects.</li>
 </ul>
-<h2>Getting started</h2>
+<h2 id="getting-started">Getting started</h2>
 <ol>
   <li>Install the app from the Atlassian Marketplace.</li>
   <li>In <em>Settings → Work items → Fields</em>, create a field of type <em>Multi-level select (Loopwise)</em> and add it to your screens.</li>
@@ -271,7 +271,7 @@ page("sprint-capacity/index.html", "Sprint Capacity for Jira | Loopwise Labs",
   <li><strong>Days off and part-timers:</strong> set days off per sprint and a different daily rate per person.</li>
   <li><strong>Plan ahead:</strong> works for the active sprint and future sprints, and you can add people who have no work yet.</li>
 </ul>
-<h2>Getting started</h2>
+<h2 id="getting-started">Getting started</h2>
 <ol>
   <li>Install the app from the Atlassian Marketplace.</li>
   <li>Open a Scrum project and the <em>Sprint capacity</em> tab.</li>
@@ -296,7 +296,7 @@ page("burndown/index.html", "Jira Sprint Burndown & Burnup Chart Gadget for Dash
   <li><strong>Weekends skipped</strong> by default, so the guideline is realistic.</li>
   <li><strong>Stores nothing:</strong> the gadget reads Jira and shows totals; names come from Jira itself.</li>
 </ul>
-<h2>Getting started</h2>
+<h2 id="getting-started">Getting started</h2>
 <ol>
   <li>Install the app from the Atlassian Marketplace.</li>
   <li>On a Jira dashboard click <em>Edit → Add gadget → Sprint Burndown &amp; Burnup</em>.</li>
@@ -324,7 +324,7 @@ page("gantt/index.html", "Gantt Chart for Jira | Loopwise Labs",
   <li><strong>Plans across projects:</strong> combine projects or any JQL into a saved plan, private or shared.</li>
   <li><strong>Safe by design:</strong> the app only ever changes the start and due date of an issue you drag. It never deletes issues, links or anything else, and stores no issue data.</li>
 </ul>
-<h2>Getting started</h2>
+<h2 id="getting-started">Getting started</h2>
 <ol>
   <li>Install the app from the Atlassian Marketplace.</li>
   <li>Open a project and choose <em>Gantt</em> in the project navigation, or open <em>Apps → Gantt plans</em> to combine several projects.</li>
@@ -350,7 +350,7 @@ page("capacity-planner/index.html", "Capacity Planner for Jira | Loopwise Labs",
   <li><strong>Teams across projects:</strong> all of a team's work, only some projects, or any JQL. Every project also gets a Capacity page that needs no setup.</li>
   <li><strong>Read-only:</strong> the app never changes your issues. It stores no issue data.</li>
 </ul>
-<h2>Getting started</h2>
+<h2 id="getting-started">Getting started</h2>
 <ol>
   <li>Install the app from the Atlassian Marketplace.</li>
   <li>Open a project and choose <em>Capacity</em> in the project navigation, or open <em>Apps → Capacity planner</em> and create a team.</li>
@@ -379,7 +379,7 @@ page("issue-templates/index.html", "Issue Templates for Jira | Loopwise Labs",
   <li><strong>Admin control:</strong> optionally let only Jira admins create and edit templates.</li>
   <li><strong>No personal data stored:</strong> templates contain only the text you write.</li>
 </ul>
-<h2>Getting started</h2>
+<h2 id="getting-started">Getting started</h2>
 <ol>
   <li>Install the app from the Atlassian Marketplace.</li>
   <li>Open <em>Apps → Issue templates</em>, go to <em>Templates</em> and click <em>New template</em>.</li>
@@ -404,7 +404,7 @@ page("epic-progress/index.html", "Jira Epic Progress: % Complete by Story Points
   <li><strong>Works for stories too:</strong> any issue with sub-tasks gets the same roll-up.</li>
   <li><strong>Stores nothing:</strong> the app only reads Jira, as the person viewing it, so everyone sees only what they already may see.</li>
 </ul>
-<h2>Getting started</h2>
+<h2 id="getting-started">Getting started</h2>
 <ol>
   <li>Install the app from the Atlassian Marketplace.</li>
   <li>Open an epic and expand <em>Progress</em> on the right.</li>
@@ -434,7 +434,7 @@ page("page-approval/index.html", "Confluence Page Approval Workflow with Sign-of
   <li><strong>Space defaults:</strong> default approvers, default rule and approval managers who can cancel requests.</li>
   <li><strong>Native filtering:</strong> status labels such as <code>approval-approved</code> work in Confluence search, CQL and page lists.</li>
 </ul>
-<h2>Getting started</h2>
+<h2 id="getting-started">Getting started</h2>
 <ol>
   <li>Install the app from the Atlassian Marketplace.</li>
   <li>Open a page and click <em>Request approval</em> next to the page author.</li>
@@ -467,7 +467,7 @@ page("qa-for-confluence/index.html", "Confluence Q&A: Questions and Answers Insi
   <li><strong>Embed anywhere:</strong> add the Questions macro to any page, with an Ask button.</li>
   <li><strong>Your content stays yours:</strong> everything is ordinary Confluence content, so it stays if you uninstall.</li>
 </ul>
-<h2>Getting started</h2>
+<h2 id="getting-started">Getting started</h2>
 <ol>
   <li>Install the app from the Atlassian Marketplace.</li>
   <li>In a space, open <em>Space apps → Questions</em> in the sidebar and click <em>Ask a question</em>.</li>
@@ -496,7 +496,7 @@ page("recurring-issues/index.html", "Recurring Issues for Jira | Loopwise Labs",
   <li><strong>Templates:</strong> <code>{{{{date}}}}</code>, <code>{{{{weekday}}}}</code>, <code>{{{{week}}}}</code>, <code>{{{{month}}}}</code>, <code>{{{{year}}}}</code> in titles and descriptions.</li>
   <li><strong>Safe:</strong> one catch-up issue after downtime, never a flood. Runs on Atlassian, so no data leaves Atlassian.</li>
 </ul>
-<h2>Getting started</h2>
+<h2 id="getting-started">Getting started</h2>
 <ol>
   <li>Install the app from the Atlassian Marketplace.</li>
   <li>In Jira, open <em>Apps → Recurring issues</em> and click <em>New recurring issue</em>.</li>
@@ -691,7 +691,7 @@ for n in NEW_APPS:
 <p class="lead">{escape(n['lead'])}</p>
 <ul class="features">{feats}
 </ul>
-<h2>Getting started</h2>
+<h2 id="getting-started">Getting started</h2>
 <ol>
   <li>Install the app from the Atlassian Marketplace (coming soon).</li>{steps}
 </ol>
