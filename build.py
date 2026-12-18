@@ -51,9 +51,9 @@ MP_IDS = {"recurring-issues": 2150623549, "epic-progress": 2453250247, "issue-te
           "qa-for-confluence": 2222518940, "page-approval": 3569242819, "gantt": 582578591,
           "capacity-planner": 1453833724, "cost-tracker": 1075700653,
           "forums": 4182161342, "crm": 2705556149, "grid-field": 306477659, "roadmaps": 1162081715,
-          "read-confirmations": 1782958018, "issue-export": 356714970, "confluence-export": 2336640684, "planning-poker": 3192212311}
+          "read-confirmations": 1782958018, "issue-export": 356714970, "confluence-export": 2336640684, "planning-poker": 3192212311, "markdown-confluence": 2336695363}
 LIVE = {"qa-for-confluence", "epic-progress", "sprint-capacity", "burndown", "issue-templates", "page-approval", "cascading-select", "recurring-issues", "gantt", "capacity-planner", "cost-tracker",
-        "forums", "crm", "grid-field", "roadmaps", "read-confirmations", "issue-export", "confluence-export", "planning-poker"}
+        "forums", "crm", "grid-field", "roadmaps", "read-confirmations", "issue-export", "confluence-export", "planning-poker", "markdown-confluence"}
 APPS = [a[:5] + (f"https://marketplace.atlassian.com/apps/{MP_IDS[a[0]]}" if a[0] in LIVE else a[5],) for a in APPS]
 from new_apps import NEW_APPS
 NEW_BY_SLUG = {n["slug"]: n for n in NEW_APPS}
